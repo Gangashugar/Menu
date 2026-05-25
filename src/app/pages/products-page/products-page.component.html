@@ -1,0 +1,28 @@
+<div class="products-page">
+  <app-navbar></app-navbar>
+  <div class="page-content">
+    <div class="container">
+      <h1 class="page-title">Our Products</h1>
+      <div *ngIf="loading" class="loading-overlay">
+        <mat-spinner diameter="50"></mat-spinner>
+      </div>
+      <div class="products-grid">
+        <div *ngFor="let product of products" class="product-card">
+          <img [src]="product.image" [alt]="product.name" class="product-image" />
+          <div class="product-info">
+            <h3 class="product-name">{{ product.name }}</h3>
+            <p class="product-description">{{ product.description }}</p>
+            <p class="product-category">{{ product.category }}</p>
+            <div class="product-footer">
+              <span class="product-price">₹{{ product.price.toFixed(2) }}</span>
+              <button class="btn-primary add-to-cart-btn" (click)="addToCart(product)" [disabled]="loading">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <app-footer></app-footer>
+</div>

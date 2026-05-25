@@ -1,0 +1,19 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-brand">
+      <a routerLink="/products" class="brand-link">
+        <span class="brand-icon">🍔</span>
+        <span class="brand-text">FoodExpress</span>
+      </a>
+    </div>
+
+    <div class="navbar-menu">
+      <a routerLink="/products" class="nav-link">Menu</a>
+      <a routerLink="/cart" class="nav-link cart-link">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-text">Cart</span>
+        <span *ngIf="cartItemCount > 0" class="cart-badge">{{ cartItemCount }}</span>
+      </a>
+    </div>
+  </div>
+</nav>

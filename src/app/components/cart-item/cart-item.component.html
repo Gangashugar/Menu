@@ -1,0 +1,21 @@
+<div class="cart-item">
+  <img [src]="cartItem.product.image" [alt]="cartItem.product.name" class="cart-item-image" />
+  <div class="cart-item-details">
+    <h3 class="cart-item-name">{{ cartItem.product.name }}</h3>
+    <p class="cart-item-price">₹{{ cartItem.product.price.toFixed(2) }}</p>
+    <div class="cart-item-actions">
+      <div class="quantity-controls">
+        <button class="quantity-btn" (click)="onQuantityChange(-1)" [disabled]="cartItem.quantity <= 1">
+          -
+        </button>
+        <span class="quantity-value">{{ cartItem.quantity }}</span>
+        <button class="quantity-btn" (click)="onQuantityChange(1)">
+          +
+        </button>
+      </div>
+      <button class="btn-danger btn-sm" (click)="onRemove()">
+        Remove
+      </button>
+    </div>
+  </div>
+</div>

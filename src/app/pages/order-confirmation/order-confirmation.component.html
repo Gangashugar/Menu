@@ -1,0 +1,90 @@
+<div class="order-confirmation-page">
+  <app-navbar></app-navbar>
+  <div class="page-content">
+    <div class="container">
+      <div *ngIf="loading" class="loading-overlay">
+        <mat-spinner diameter="50"></mat-spinner>
+      </div>
+
+      <div *ngIf="error" class="card error-message">
+        <h3>Order Not Found</h3>
+        <p>We couldn't find your order details. Please try again later.</p>
+        <button class="btn-primary" (click)="continueShopping()">Continue Shopping</button>
+      </div>
+
+      <div *ngIf="order && !loading" class="success-message">
+        <div class="success-icon">✓</div>
+        <h1 class="success-title">Order Placed Successfully!</h1>
+        <p class="success-text">Thank you for your purchase. Your order has been confirmed.</p>
+
+        <div class="order-details">
+          <h3>Order Details</h3>
+          <div class="detail-row">
+            <span>Order ID:</span>
+            <strong>{{ order.id }}</strong>
+          </div>
+          <div class="detail-row">
+            <span>Order Date:</span>
+            <strong>{{ order.createdAt | date:'medium' }}</strong>
+          </div>
+          <div class="detail-row">
+            <span>Status:</span>
+            <strong class="status">{{ order.status }}</strong>
+          </div>
+
+          <h4>Delivery Address</h4>
+          <div class="address-details">
+            <p><strong>{{ order.deliveryAddress.name }}</strong></p>
+            <p>{{ order.deliveryAddress.address }}</p>
+            <p>{{ order.deliveryAddress.city }}, {{ order.deliveryAddress.state }} - {{ order.deliveryAddress.pincode }}</p>
+            <p>Phone: {{ order.deliveryAddress.phone }}</p>
+          </div>
+
+          <h4>Order Items</h4>
+          <div class="order-items">
+            <div *ngFor="let item of order.items" class="order-item">
+              <div class="item-info">
+                <img [src]="item.productImage" [alt]="item.productName" class="item-image" />
+                <div class="item-details">
+                  <p class="item-name">{{ item.productName }}</p>
+                  <p class="item-quantity">Quantity: {{ item.quantity }}</p>
+                </div>
+              </div>
+              <p class="item-price">₹{{ item.subtotal.toFixed(2) }}</p>
+            </div>
+          </div>
+
+          <div class="order-totals">
+            <div class="total-row">
+              <span>Subtotal</span>
+              <span>₹{{ order.subtotal.toFixed(2) }}</span>
+            </div>
+            <div class="total-row">
+              <span>Shipping</span>
+              <span>₹{{ order.shipping.toFixed(2) }}</span>
+            </div>
+            <div class="total-row">
+              <span>Tax</span>
+              <span>₹{{ order.tax.toFixed(2) }}</span>
+            </div>
+            <div class="total-row final">
+              <span>Total Amount</span>
+              <span>₹{{ order.totalAmount.toFixed(2) }}</span>
+            </div>
+          </div>
+
+          <div class="payment-info">
+            <h4>Payment Method</h4>
+            <p>{{ getPaymentMethodLabel(order.paymentDetails.method) }}</p>
+          </div>
+
+          <div class="confirmation-actions">
+            <button class="btn-primary" (click)="continueShopping()">Continue Shopping</button>
+            <button class="btn-secondary" (click)="viewOrders()">View My Orders</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <app-footer></app-footer>
+</div>
