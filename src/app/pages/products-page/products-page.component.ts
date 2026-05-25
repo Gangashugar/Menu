@@ -31,7 +31,7 @@ export class ProductsPageComponent implements OnInit {
         id: '1',
         name: 'Farmhouse Pizza',
         price: 299,
-        image: 'https://images.unsplash.com/photo-1601924582971-3a1e0b5d3f7d?auto=format&fit=crop&w=800&q=80',
+        image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80',
         description: 'Loaded with fresh paneer, capsicum, onion, and mozzarella cheese.',
         category: 'Pizza',
         stock: 50
@@ -40,7 +40,7 @@ export class ProductsPageComponent implements OnInit {
         id: '2',
         name: 'Paneer Pizza',
         price: 349,
-        image: 'https://images.unsplash.com/photo-1604917877935-8b391e9b5f6a?auto=format&fit=crop&w=800&q=80',
+        image: 'https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=800&q=80',
         description: 'Soft paneer chunks with tangy tomato sauce and Indian spices.',
         category: 'Pizza',
         stock: 40
@@ -49,25 +49,25 @@ export class ProductsPageComponent implements OnInit {
         id: '3',
         name: 'Cheese Burst Pizza',
         price: 399,
-        image: 'https://images.unsplash.com/photo-1542281286-9e0a16bb7366?auto=format&fit=crop&w=800&q=80',
+        image: 'https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=800&q=80',
         description: 'Extra gooey cheese inside, topped with oregano and chilli flakes.',
         category: 'Pizza',
         stock: 35
       },
       {
-        id: '4',
-        name: 'Masala Garlic Bread',
-        price: 149,
-        image: 'https://images.unsplash.com/photo-1603565814082-9b9b6f3b2d39?auto=format&fit=crop&w=800&q=80',
-        description: 'Crispy baked bread with butter, garlic, and Indian masala seasoning.',
-        category: 'Bread',
-        stock: 60
-      },
+  id: '4',
+  name: 'Masala Garlic Bread',
+  price: 149,
+  image: 'https://images.unsplash.com/photo-1579631542720-3a87824fff86?auto=format&fit=crop&w=800&q=80',
+  description: 'Crispy baked bread with butter, garlic, and Indian masala seasoning.',
+  category: 'Bread',
+  stock: 60
+},
       {
         id: '5',
         name: 'Mango Milkshake',
         price: 99,
-        image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80',
+        image: 'https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?auto=format&fit=crop&w=800&q=80',
         description: 'Refreshing mango shake made with ripe Alphonso mangoes and creamy milk.',
         category: 'Cold Drinks',
         stock: 100
@@ -85,7 +85,7 @@ export class ProductsPageComponent implements OnInit {
         id: '7',
         name: 'Garlic Bread',
         price: 129,
-        image: 'https://images.unsplash.com/photo-1548365328-9f6f6d6cd3c7?auto=format&fit=crop&w=800&q=80',
+        image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80',
         description: 'Buttery garlic bread sprinkled with herbs and parmesan.',
         category: 'Bread',
         stock: 70
